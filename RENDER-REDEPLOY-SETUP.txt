@@ -1,0 +1,27 @@
+BYROXIA / THE ARCHITECT — RENDER REDEPLOY-SAFE SETUP
+
+IMPORTANT
+Render Free uses ephemeral storage. The bot cannot preserve its WhatsApp login or player database across a redeploy unless you configure an external backup (Neon) or attach persistent storage on a paid plan.
+
+1) Create a free Neon project at https://neon.tech
+2) In Neon, open Connect and copy the full PostgreSQL connection string.
+3) In Render > your bot service > Environment, set:
+   DATA_DIR=/var/data
+   NEON_DATABASE_URL=<paste the full Neon connection string>
+   NEON_SYNC_SECONDS=5
+   PAIRING_NUMBER=<country code + number, digits only>
+   OWNER_NUMBER=<country code + number, digits only>
+   QR_KEY=<long random secret>
+4) Render Build Command: npm install
+5) Render Start Command: npm start
+6) Deploy. Pair WhatsApp only on the first deployment.
+7) In Render logs, confirm the message:
+   [supervisor] Neon backup is ON
+8) After pairing, wait until the bot has completed a Neon sync before manually redeploying.
+
+The supervisor restores the Neon copy before starting WhatsApp. If Neon is temporarily unreachable, it waits and retries instead of starting an empty login. It also mirrors the Baileys auth files and player database every 5 seconds when they change, and tries one final sync during shutdown.
+
+SECURITY
+Never paste NEON_DATABASE_URL into GitHub, screenshots, public chat, or a committed .env file. Store it only in Render Environment Variables. Do not run two bot copies using the same WhatsApp login and Neon database at the same time.
+
+Without NEON_DATABASE_URL or a persistent disk, redeploy survival is NOT enabled.

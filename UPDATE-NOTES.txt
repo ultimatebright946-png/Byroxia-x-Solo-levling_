@@ -1,0 +1,18 @@
+BYROXIA x SOLO LEVELING — UPDATE
+
+Changes in this build:
+- Monarchs and Rulers may also be appointed Grand Marshal; their existing seat remains intact.
+- .fuck @user1 @user2 now uses an image-based roast-impact meter, styled like the percentage meter commands, with real WhatsApp mentions for both users. It tries the first user profile picture, then Solo Leveling character art, then a safe image fallback.
+- .pvp4 [2v2|solo|1v1v1v1] @player1 @player2 @player3 now creates a real turn-based four-player match.
+- All four participants, including the challenger, must send .accept in the same group within two minutes.
+- Any participant can .decline to cancel. The challenge expires if everyone does not accept.
+- In 2v2, the challenger and first tagged player are Team A; the other two are Team B.
+- In solo / 1v1v1v1, every player fights individually.
+- Existing combat actions are used: .punch .kick .slash .parry .dodge .jump .block .counter .charge .skill .ultimate .retreat .finish.
+- Updated yt-search to ^2.13.1 and added a minimatch ^3.1.5 override for the vulnerable transitive dependency.
+
+DEPENDENCY CHECK:
+Run `npm install` and then `npm audit` after extracting this ZIP so npm can refresh the lockfile integrity data and check the current advisory database. The audit endpoint was unreachable from the build environment, so a zero-vulnerability result could not be independently confirmed here.
+
+TESTS:
+The relevant hunter, powers, and royal-upgrades tests passed: 18 passed, 0 failed.
